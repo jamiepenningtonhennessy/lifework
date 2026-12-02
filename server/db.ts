@@ -1,4 +1,4 @@
-import { asc, eq, desc, and, isNotNull } from "drizzle-orm";
+import { asc, eq, desc, and, isNotNull, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   InsertUser,
@@ -772,6 +772,48 @@ export type CareerExplorerMessage = {
   timestamp: number;
 };
 
+/** Read-only metadata for the post-feedback conversation, without report prose. */
+export async function getCareerExplorerClientStatus(clientId: number): Promise<{
+  clientName: string | null;
+  accessUnlocked: boolean;
+  reportReady: boolean;
+} | null> {
+  const db = await getDb();
+  if (!db) throw new Error("DB not available");
+
+  const [profile] = await db
+    .select({
+      firstName: clientProfiles.firstName,
+      lastName: clientProfiles.lastName,
+      careerExplorerUnlocked: clientProfiles.careerExplorerUnlocked,
+    })
+    .from(clientProfiles)
+    .where(eq(clientProfiles.id, clientId))
+    .limit(1);
+  if (!profile) return null;
+
+  const [report] = await db
+    .select({
+      status: analysisReports.wowReportStatus,
+      hasPdf: sql<number>`${analysisReports.wowReportPdfUrl} is not null and length(${analysisReports.wowReportPdfUrl}) > 0`.mapWith(Boolean),
+      hasSource: sql<number>`${analysisReports.wowReportJson} is not null and length(${analysisReports.wowReportJson}) > 0`.mapWith(Boolean),
+    })
+    .from(analysisReports)
+    .where(eq(analysisReports.clientId, clientId))
+    .limit(1);
+
+  return {
+    clientName: [profile.firstName, profile.lastName]
+      .map(name => name?.trim())
+      .filter(Boolean)
+      .join(" ") || null,
+    accessUnlocked: !!profile.careerExplorerUnlocked,
+    // WOW report existence uses stored source OR PDF, as in wowReport.get.
+    // Legacy profile.analysisStatus is not authoritative for WOW completion.
+    reportReady: report?.status === "done" && !!(report.hasPdf || report.hasSource),
+  };
+}
+
 export async function getOrCreateCareerExplorerSession(
   clientId: number
 ): Promise<CareerExplorerSession> {
@@ -804,7 +846,7 @@ export async function getCareerExplorerSession(
   clientId: number
 ): Promise<CareerExplorerSession | null> {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) throw new Error("DB not available");
   const [session] = await db
     .select()
     .from(careerExplorerSessions)

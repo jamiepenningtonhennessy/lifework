@@ -19,6 +19,7 @@ import { blogWriterRouter } from "./routers/blogWriter";
 import { jobsRouter } from "./routers/jobs";
 import { jobSpecReviewRouter } from "./routers/jobSpecReview";
 import { sagePrototypeRouter } from "./routers/sagePrototype";
+import { coachReportDiscussionInput, discussClientReport } from "./routers/careerExplorerCoach";
 import { verifiedTestimonialsRouter } from "./routers/verifiedTestimonials";
 import { ENV } from "./_core/env";
 import { getSessionCookieOptions } from "./_core/cookies";
@@ -65,6 +66,7 @@ import {
   getOrCreateCareerExplorerSession,
   appendCareerExplorerMessage,
   getCareerExplorerSession,
+  getCareerExplorerClientStatus,
   clearCareerExplorerSession,
   updateCareerExplorerPreferredName,
   replaceCareerExplorerMessages,
@@ -3127,6 +3129,11 @@ The stage direction must feel natural and specific to what the client just said 
 Your job is to help them think clearly and move forward. Never give generic career advice. Everything must be grounded in their specific evidence — the life history, the psychometrics, and the report.`;
 
 const careerExplorerRouter = router({
+  // Coach-side, ephemeral WOW consultation; never writes the client's session.
+  discussClientReport: counselorProcedure
+    .input(coachReportDiscussionInput)
+    .mutation(({ input }) => discussClientReport(input)),
+
   getSession: protectedProcedure.query(async ({ ctx }) => {
     const profile = await getOrCreateClientProfile(ctx.user.id);
     const session = await getCareerExplorerSession(profile.id);
@@ -3449,12 +3456,14 @@ ${reportCtx}${counsellorViaCtx ? `\n\n---\n\n${counsellorViaCtx}` : ""}${counsel
 
   // Counsellor read-only view of a client's Career Explorer conversation
   getClientSession: counselorProcedure
-    .input(z.object({ clientId: z.number() }))
+    .input(z.object({ clientId: z.number().int().positive() }))
     .query(async ({ input }) => {
+      const status = await getCareerExplorerClientStatus(input.clientId);
+      if (!status) throw new TRPCError({ code: "NOT_FOUND", message: "Client profile not found" });
       const session = await getCareerExplorerSession(input.clientId);
-      if (!session) return { messages: [] as CareerExplorerMessage[], sessionId: null, preferredName: null };
+      if (!session) return { messages: [] as CareerExplorerMessage[], sessionId: null, preferredName: null, ...status };
       const messages: CareerExplorerMessage[] = JSON.parse(session.messages ?? "[]");
-      return { messages, sessionId: session.id, preferredName: session.preferredName ?? null };
+      return { messages, sessionId: session.id, preferredName: session.preferredName ?? null, ...status };
     }),
 });
 

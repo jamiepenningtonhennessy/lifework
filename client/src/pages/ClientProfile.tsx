@@ -508,6 +508,7 @@ export default function ClientProfile() {
                           <CheckCircle2 className="w-4 h-4" /> Unlocked — client can explore with Alistair
                         </p>
                         <p className="text-xs text-muted-foreground mt-1">The client can now use Step 6: Explore with Alistair on their Lifework dashboard.</p>
+                        <p className="text-xs text-muted-foreground mt-1">View Alistair shows their saved conversation. If they have not begun it, you can work with Alistair directly from their completed WOW report instead.</p>
                       </div>
                       <div className="flex items-center gap-2 ml-4 flex-shrink-0">
                         <Button
