@@ -3,6 +3,9 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { testimonialPlacements, verifiedTestimonials } from "../../drizzle/schema";
 import {
+  CLIENT_TESTIMONIAL_CONSENT,
+  CLIENT_TESTIMONIAL_CONSENT_VERSION,
+  CLIENT_TESTIMONIAL_PATH,
   TESTIMONIAL_ATTRIBUTION_LIMIT,
   TESTIMONIAL_QUOTE_LIMIT,
   TESTIMONIAL_SOURCE_REFERENCE_LIMIT,
@@ -22,6 +25,11 @@ const testimonialFields = z.object({
 const publicDraftFields = testimonialFields.extend({
   website: z.string().max(0).optional(),
 });
+
+const clientFeedbackFields = testimonialFields
+  .pick({ quote: true, attribution: true, consentConfirmed: true })
+  .extend({ website: z.string().max(200).optional() })
+  .strict();
 
 const placementPageInput = z.object({ pageKey: z.enum(TESTIMONIAL_PAGE_KEYS) });
 
@@ -110,6 +118,54 @@ export const verifiedTestimonialsRouter = router({
       consentConfirmed: true,
       status: "draft",
     });
+    return { success: true, submitted: true };
+  }),
+
+  submitClientFeedback: publicProcedure.input(clientFeedbackFields).mutation(async ({ ctx, input }) => {
+    // Accept short honeypot values so bots reach the neutral, no-write branch.
+    if (input.website) return { success: true, submitted: false };
+    if (!input.consentConfirmed) {
+      throw new TRPCError({
+        code: "BAD_REQUEST",
+        message: "Please confirm your permission to quote this testimonial publicly before submitting.",
+      });
+    }
+
+    const forwardedFor = ctx.req.headers["x-forwarded-for"];
+    const forwardedAddress = Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor;
+    const requesterKey = String(forwardedAddress ?? ctx.req.ip ?? "unknown").split(",")[0].trim();
+    if (!canSubmitPublicTestimonialDraft(requesterKey || "unknown")) {
+      throw new TRPCError({
+        code: "TOO_MANY_REQUESTS",
+        message: "Thank you. Please wait a little while before submitting another draft.",
+      });
+    }
+
+    const sourceReference = [
+      `Direct client self-submission via ${CLIENT_TESTIMONIAL_PATH}.`,
+      `Submitted at (UTC): ${new Date().toISOString()}`,
+      "Consent is self-declared; identity is not verified. Pending administrator review.",
+      `Consent version: ${CLIENT_TESTIMONIAL_CONSENT_VERSION}`,
+      `Consent wording: ${CLIENT_TESTIMONIAL_CONSENT}`,
+    ].join("\n");
+
+    try {
+      const db = await getDb();
+      if (!db) throw new Error("Database unavailable");
+      await db.insert(verifiedTestimonials).values({
+        quote: input.quote,
+        attribution: input.attribution,
+        sourceReference,
+        consentConfirmed: true,
+        status: "draft",
+      });
+    } catch {
+      // Never acknowledge a failed write or expose connection/query diagnostics.
+      throw new TRPCError({
+        code: "INTERNAL_SERVER_ERROR",
+        message: "We could not save your testimonial. Please try again later.",
+      });
+    }
     return { success: true, submitted: true };
   }),
 

@@ -6,7 +6,7 @@ import { trpc } from "@/lib/trpc";
 import { Check, ChevronDown, ChevronLeft, ChevronUp, FileCheck2, Loader2, Pencil, Plus, Quote, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { TESTIMONIAL_PAGE_OPTIONS, type TestimonialPageKey } from "../../../shared/verifiedTestimonials";
+import { CLIENT_TESTIMONIAL_PATH, TESTIMONIAL_PAGE_OPTIONS, type TestimonialPageKey } from "../../../shared/verifiedTestimonials";
 
 type TestimonialForm = {
   quote: string;
@@ -43,6 +43,7 @@ export default function TestimonialsManager() {
   const [form, setForm] = useState<TestimonialForm>(EMPTY_FORM);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [selectedPageKey, setSelectedPageKey] = useState<TestimonialPageKey>("webinar");
+  const [copyMessage, setCopyMessage] = useState("");
   const isAdmin = user?.role === "admin";
   const testimonials = trpc.verifiedTestimonials.list.useQuery(undefined, { enabled: isAdmin });
   const placements = trpc.verifiedTestimonials.placements.useQuery({ pageKey: selectedPageKey }, { enabled: isAdmin });
@@ -134,8 +135,27 @@ export default function TestimonialsManager() {
           <p className="lw-eyebrow" style={{ color: "var(--lw-gold)" }}>Administrator-only publishing workflow</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl">Verified client feedback</h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.72)" }}>
-            Record the original source and confirm permission before approving a quotation for the public webinar page. Only approved records are visible publicly.
+            Review client submissions, confirm permission, then approve and choose the pages where each quotation appears. Only approved records with recorded permission can be displayed publicly.
           </p>
+        </div>
+      </section>
+
+      <section className="container max-w-6xl mt-8" aria-label="Collect client testimonials">
+        <div className="border bg-white p-6" style={{ borderColor: "rgba(201,151,58,0.4)" }}>
+          <h2 className="font-serif text-2xl" style={{ color: "var(--lw-navy)" }}>Invite clients to share their experience</h2>
+          <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--lw-ink-muted)" }}>Share this public form with clients. Their own words, display name and permission arrive here as drafts in All records below. Review and approve them, then add them to your chosen page and set the order.</p>
+          <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+            <a href={CLIENT_TESTIMONIAL_PATH} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4 break-all" style={{ color: "var(--lw-navy)" }}>lifeworkpath.com{CLIENT_TESTIMONIAL_PATH}</a>
+            <Button size="sm" variant="outline" onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(`https://lifeworkpath.com${CLIENT_TESTIMONIAL_PATH}`);
+                setCopyMessage("Client form link copied.");
+              } catch {
+                setCopyMessage(`Please copy this link: https://lifeworkpath.com${CLIENT_TESTIMONIAL_PATH}`);
+              }
+            }}>Copy client form link</Button>
+          </div>
+          {copyMessage && <p role="status" className="mt-3 text-xs" style={{ color: "var(--lw-ink-muted)" }}>{copyMessage}</p>}
         </div>
       </section>
 
@@ -224,8 +244,12 @@ export default function TestimonialsManager() {
               <p className="lw-eyebrow" style={{ color: "var(--lw-gold)" }}>Publication register</p>
               <h2 className="mt-3 font-serif text-3xl font-semibold" style={{ color: "var(--lw-navy)" }}>All records</h2>
             </div>
-            <span className="text-sm" style={{ color: "var(--lw-ink-muted)" }}>{testimonials.data?.length ?? 0} total</span>
+            <div className="flex flex-wrap justify-end items-center gap-3">
+              <span className="text-sm" style={{ color: "var(--lw-ink-muted)" }}>{testimonials.data?.length ?? 0} total · Drafts: {(testimonials.data ?? []).filter(record => record.status === "draft").length}</span>
+              <Button variant="outline" size="sm" disabled={testimonials.isFetching} onClick={() => void testimonials.refetch()}>{testimonials.isFetching ? "Refreshing…" : "Refresh submissions"}</Button>
+            </div>
           </div>
+          {testimonials.error && <p role="alert" className="mt-4 text-sm text-red-700">Could not load the feedback register. Please refresh submissions to try again.</p>}
           {testimonials.isLoading ? (
             <div className="mt-6 flex min-h-48 items-center justify-center border" style={{ background: "white", borderColor: "rgba(201,151,58,0.35)" }}><Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--lw-gold)" }} /></div>
           ) : testimonials.data?.length === 0 ? (

@@ -59,6 +59,7 @@ import LifeworkWebinar from "./pages/LifeworkWebinar";
 import SagePrototype from "./pages/SagePrototype";
 import TestimonialsManager from "./pages/TestimonialsManager";
 import TestimonialDraftSubmission from "./pages/TestimonialDraftSubmission";
+import ClientTestimonialSubmission from "./pages/ClientTestimonialSubmission";
 import LifeworkLandingConcepts from "./pages/LifeworkLandingConcepts";
 import LifeworkCoachPartner from "./pages/LifeworkCoachPartner";
 import SageFirstEncounterSample from "./pages/SageFirstEncounterSample";
@@ -124,6 +125,7 @@ function Router() {
       <Route path="/webinar" component={LifeworkWebinar} />
       <Route path="/lifework/webinar" component={LifeworkWebinar} />
       <Route path="/feedback" component={TestimonialDraftSubmission} />
+      <Route path="/share-your-experience" component={ClientTestimonialSubmission} />
       <Route path="/client-preview/sage" component={SageFirstEncounterSample} />
       <Route path="/sage-lab">{() => <LifeworkLayout><SagePrototype /></LifeworkLayout>}</Route>
       <Route path="/ai-coaching" component={AICoaching} />
