@@ -1,6 +1,6 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch, Redirect } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -65,6 +65,9 @@ import LifeworkCoachPartner from "./pages/LifeworkCoachPartner";
 import SageFirstEncounterSample from "./pages/SageFirstEncounterSample";
 import FinalCoachingStage from "./pages/FinalCoachingStage";
 
+// Preview-only transfer: production builds remove the route and its resources.
+const BriefingBuilder = import.meta.env.DEV ? lazy(() => import("./pages/BriefingBuilder")) : null;
+
 function DomainDocumentBranding() {
   useEffect(() => {
     const isLifeworkPath = isStandaloneLifeworkDomain();
@@ -107,6 +110,8 @@ function LegacyLifeworkRoute() {
 function Router() {
   return (
     <Switch>
+      {BriefingBuilder && <Route path="/briefing-builder"><Suspense fallback={<p style={{ padding: 40 }}>Opening LifeWork Briefing Builder…</p>}><BriefingBuilder /></Suspense></Route>}
+      {BriefingBuilder && <Route path="/briefing-builder/"><Suspense fallback={<p style={{ padding: 40 }}>Opening LifeWork Briefing Builder…</p>}><BriefingBuilder /></Suspense></Route>}
       {/* ── Pennington Hennessy marketing site (root) ── */}
       <Route path="/" component={RootRoute} />
       <Route path="/coaches" component={LifeworkCoachPartner} />

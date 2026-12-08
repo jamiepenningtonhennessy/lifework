@@ -1,0 +1,8 @@
+{
+  "name": "lifework-briefing-builder-module",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/briefing-builder.test.mjs"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "prepared_at": "2026-12-08",
+  "status": "verified_portable_transfer_not_migrated_or_installed",
+  "files": [
+    {
+      "path": "LifeWork-Briefing-Builder/README.md",
+      "bytes": 4977,
+      "sha256": "f53f939bde85794c8d9a5d937a9cf8f99d476e8336b50dc5c147452c2933e3a3"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/briefing-builder/INTEGRATION.md",
+      "bytes": 7547,
+      "sha256": "fe94c4a026ae5591ab06ffe94f54ac86346798d9f0be1527e82148f10f27aa35"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/briefing-builder/index.html",
+      "bytes": 14420,
+      "sha256": "33104f10c52d7ee280310d5b14df327a931f12b971533525b1cc7afb8a6516c2"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/docs/production-instructions.md",
+      "bytes": 9300,
+      "sha256": "febe2d332b8784e53458953ad13565cbf9891ef950debbc6c12ba805706d4227"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/docs/website-reference.md",
+      "bytes": 826,
+      "sha256": "855b77cd6eb665f5aa5b89c1ad6feefb14d64985b596d0b194b93504c044ff4a"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/docs/workflow-guide.md",
+      "bytes": 4042,
+      "sha256": "40b9a78b30eb6c6844917b90f9aeea5b8dc07cbe757a4912d422cb97ee38f751"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/package.json",
+      "bytes": 166,
+      "sha256": "08cc97ab1c2e6ad415e90b6e5f565badd8fb3b332ec73abfad8334606652225a"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/src/briefing-builder/app.js",
+      "bytes": 12250,
+      "sha256": "4af0754eeacdc9f56fcfe020f21498ee33fc253bdc68399aa633317e27032343"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/src/briefing-builder/core.js",
+      "bytes": 10374,
+      "sha256": "01874c45a8890c8de7643f0bd93a6a85db2a2fe6ecd55dda7067037def8fbc71"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/src/briefing-builder/styles.css",
+      "bytes": 16826,
+      "sha256": "c141b4fca00cd32272bfa92965c1a943c183d68251f2980c29caad3c30ba075d"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/src/briefing-builder/workflow.txt",
+      "bytes": 9300,
+      "sha256": "febe2d332b8784e53458953ad13565cbf9891ef950debbc6c12ba805706d4227"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/src/briefing-builder/zip.js",
+      "bytes": 2455,
+      "sha256": "47223957d3c48cc3f7f366362cbf9950c2fc622fc8294f47e5cf90a6e2c63a31"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/static-preview/assets/briefingBuilder-CGiU-bPH.js",
+      "bytes": 28974,
+      "sha256": "aa6876cc3641bfe81ff1a9097a59ae8dd590c9d6c90b91ff1efed80f63086e82"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/static-preview/assets/briefingBuilder-nMR43xue.css",
+      "bytes": 14623,
+      "sha256": "a44d7b4b0f37a2ff007173fac3807997e0acf25f1c71fb289f0fc3a01f74f6c6"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/static-preview/assets/modulepreload-polyfill-B5Qt9EMX.js",
+      "bytes": 711,
+      "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/static-preview/briefing-builder/index.html",
+      "bytes": 14612,
+      "sha256": "cc96c327c811153cb4698af9570a97b587774340577c85cc27881b0201327401"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/static-preview/manus-routes.json",
+      "bytes": 83,
+      "sha256": "3c05f6566c314e8a84e6e7079dace92f907e0c1f2a1d10bab7d1640d6bba9d10"
+    },
+    {
+      "path": "LifeWork-Briefing-Builder/tests/briefing-builder.test.mjs",
+      "bytes": 5739,
+      "sha256": "7e89fbae2fbc84da6ff631391742e9d700cf260f629e764e404056e7105ae08f"
+    },
+    {
+      "path": "START-HERE.md",
+      "bytes": 5868,
+      "sha256": "b6b5af40e3b54abacb5b0983fc21fa2785c5d4c5c00fa51da3519efc54d9febf"
+    },
+    {
+      "path": "context/LIFEWORK-CONTEXT.md",
+      "bytes": 3483,
+      "sha256": "c253905c119467c271fb9d5fdbebe8d44648debcbdeee65dd168a7246ccc8b65"
+    },
+    {
+      "path": "context/production-spec.json",
+      "bytes": 4635,
+      "sha256": "cccac853b62c4b6cbc78abff9e4c7f1e2e3b9eebc6f421e88dbd43240d8312f1"
+    },
+    {
+      "path": "context/source-provenance.json",
+      "bytes": 1951,
+      "sha256": "66c5dd29a1ce24503a7e7a885494744f828e7de4c6ff1981483c3b305011c39c"
+    },
+    {
+      "path": "resources/skills/client-briefing/SKILL.md",
+      "bytes": 13316,
+      "sha256": "158c07378a63134c131999b0cbc315b8cdc5d23a570c2173fece8b008fd4117b"
+    },
+    {
+      "path": "resources/skills/client-briefing/references/production-patterns.md",
+      "bytes": 6461,
+      "sha256": "b9971d4b6ec248c4506f5c754255faeef45c086178ed0c3d1ca8b95a1ca2b335"
+    },
+    {
+      "path": "resources/skills/client-briefing/templates/ph-logo-transparent.png",
+      "bytes": 108594,
+      "sha256": "617057b4a8decacc08170325cc79b244aa38ac336844fbfbf670db3fc5fa108d"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/SKILL.md",
+      "bytes": 8649,
+      "sha256": "6fbd137ecfa322d03e31e4b283dfc7499bcddda40ec2a8fc66ecc3cbd092f378"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/references/brand-and-voice.md",
+      "bytes": 3478,
+      "sha256": "06a00d20925634ba790879c39d63d695cfefe693823af9ef852e54467205691f"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/references/copy-brief-and-examples.md",
+      "bytes": 4320,
+      "sha256": "ae6c0b7d37ebe8f388f3fd63a7ee49e95e4c55df0c4b43b6b098d4d8c022825d"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/references/source-index.md",
+      "bytes": 4314,
+      "sha256": "330baa8f4f31096f9ffd2bd5b5777faf9bb6a0681921cd324d039b3eb4cadcc5"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/references/sources/01-copyselling-system.md",
+      "bytes": 8160,
+      "sha256": "c9475d492ae83c7e9035c9ee8a672afdf6aca7ea1736443cabdfd1123dc6a88e"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/references/sources/02-differentiation.md",
+      "bytes": 7646,
+      "sha256": "758223bc315dc23012e9e0962e8565af4486d2d81868301824a7d4a970ebe633"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/references/sources/03-30-days-persuasion.md",
+      "bytes": 8105,
+      "sha256": "9ef5da8179e531dbc68cea11c5f7e522dc464ecc5e92c192e08572db97ec5176"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/references/sources/04-value-proposition-test.md",
+      "bytes": 8244,
+      "sha256": "21bc0d273fcfd802ebca5615fdd1a90782f658e1ec2ac48b5d199e83e5402b46"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/references/sources/05-headlines.md",
+      "bytes": 8330,
+      "sha256": "bf0a3cfc95e11286b1ca5a5ca23039799ffa284e23969e367ab106e304d63486"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/references/sources/06-six-persuasion-strategies.md",
+      "bytes": 7634,
+      "sha256": "113a5eedd275873a37026e82902b3d542c0eebc4d159a1518d5ef61bc4de813f"
+    },
+    {
+      "path": "resources/skills/conversion-copywriting/references/sources/07-calls-to-action.md",
+      "bytes": 6154,
+      "sha256": "da3940ef3f9c9513fa953d94cd2c9bc2bac47a24da585f4c995013f4caa65bcc"
+    },
+    {
+      "path": "resources/skills/garr-slide-designer/SKILL.md",
+      "bytes": 9232,
+      "sha256": "77f860499f6cc2666c96d1f7b4d8b3052332a40cfd5ff9b2eb41207b633f1044"
+    },
+    {
+      "path": "resources/skills/garr-slide-designer/references/garr-reynolds-source-synthesis.md",
+      "bytes": 3547,
+      "sha256": "9054639a949a596430d2332a25a50748f218d1d1e277b816c8879ef6cd1dd22e"
+    },
+    {
+      "path": "resources/skills/nancy-slide-designer/SKILL.md",
+      "bytes": 8165,
+      "sha256": "87180790dae3ac766d7eefaa972e34693c558127085c86b761fee043489952ae"
+    },
+    {
+      "path": "resources/skills/nancy-slide-designer/references/nancy-duarte-source-synthesis.md",
+      "bytes": 3171,
+      "sha256": "d542337d914ae41b3c6953143674d240424698a9297b80f410c326750279b08f"
+    },
+    {
+      "path": "resources/skills/pennington-editorial-slides/SKILL.md",
+      "bytes": 6973,
+      "sha256": "390904f38b09e0630ad0f2dffdb405e80befac448e91b8cdb7bca6a26fa1ccdc"
+    },
+    {
+      "path": "resources/skills/pennington-editorial-slides/references/option2_style_guide.md",
+      "bytes": 5207,
+      "sha256": "230fbb2af9ff544c0f708e13b646f96b07ac5df7c2a9fbd79f6c5216b38da186"
+    }
+  ]
+}

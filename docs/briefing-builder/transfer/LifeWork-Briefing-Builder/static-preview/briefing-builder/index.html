@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="description" content="Prepare a source-led presentation request for your audience. Unpublished LifeWork team-tool prototype; manual Manus handoff." />
+  <title>Briefing Builder · LifeWork team toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/briefingBuilder-CGiU-bPH.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="/assets/briefingBuilder-nMR43xue.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to the builder</a>
+  <header class="masthead">
+    <a href="#" class="wordmark" aria-label="LifeWork Briefing Builder home">Life<span>work</span></a>
+    <span class="masthead-divider"></span><span class="toolkit">THE TEAM TOOLKIT</span>
+    <div class="masthead-right"><span class="mode-pill"><span></span> Prototype · manual handoff</span><button type="button" id="help-open" class="text-button">How this works <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <div class="prototype-note">Unpublished prototype. No team access control is connected yet — use non-confidential material only.</div>
+  <main class="workspace" id="workspace">
+    <aside class="rail" aria-label="Builder progress">
+      <div class="rail-title">BRIEFING BUILDER <span>01 / THE TOOLKIT</span></div>
+      <nav class="steps" aria-label="Briefing steps">
+        <button type="button" data-step="0" class="step active" aria-current="step"><span class="step-number">01</span><span><b>Your source</b><small>What are we working with?</small></span></button>
+        <button type="button" data-step="1" class="step"><span class="step-number">02</span><span><b>Your audience</b><small>Who needs something different?</small></span></button>
+        <button type="button" data-step="2" class="step"><span class="step-number">03</span><span><b>The delivery</b><small>Make it fit the occasion.</small></span></button>
+        <button type="button" data-step="3" class="step"><span class="step-number">04</span><span><b>Review & hand off</b><small>Ready for production in Manus.</small></span></button>
+      </nav>
+      <div class="rail-bottom"><div class="small-rule"></div><p>Not just information.<br /><em>A useful conversation.</em></p><button type="button" id="load-example" class="example-button"><span aria-hidden="true">↗</span> Try the LifeWork example</button><button type="button" id="reset-open" class="reset-button">Clear this request</button></div>
+    </aside>
+    <div class="editor">
+      <div class="section-kicker" id="section-kicker">01 / YOUR SOURCE</div>
+      <h1 id="page-title">Start with what<br />you <em>already have.</em></h1>
+      <p class="intro" id="page-intro">A document, a piece of research or an idea worth sharing. We'll turn it into a clear brief for a presentation your audience can use.</p>
+      <div role="status" id="notice" class="notice" hidden></div>
+      <form id="builder-form" novalidate>
+        <section data-panel="0" aria-label="Your source">
+          <div class="source-tabs" role="tablist" aria-label="Source entry method"><button type="button" role="tab" id="tab-files" aria-selected="true" aria-controls="source-files" data-tab="files">Add documents</button><button type="button" role="tab" id="tab-text" aria-selected="false" aria-controls="source-text" data-tab="text" tabindex="-1">Paste text</button></div>
+          <div id="source-files" role="tabpanel" aria-labelledby="tab-files">
+            <label class="dropzone" id="dropzone" for="source-input"><span class="upload-icon" aria-hidden="true">↑</span><strong>Drop your source material here</strong><span>or <u>choose files</u></span><small>PDF, Word, text or Markdown · up to 5 files<br />20 MB per file · 40 MB total</small><input type="file" id="source-input" multiple accept=".pdf,.docx,.txt,.md,.markdown" /></label>
+            <ul class="file-list" id="file-list" aria-label="Selected files"></ul>
+            <p class="field-hint">Selected files stay in this tab until you download them in the handoff ZIP. This prototype packages documents; it does not read or analyse them.</p>
+          </div>
+          <div id="source-text" role="tabpanel" aria-labelledby="tab-text" hidden><label for="source-content">Source text</label><textarea id="source-content" rows="10" maxlength="80000" placeholder="Paste the information you want to turn into a useful briefing…"></textarea><div class="field-meta"><span>Keep source material separate from your instructions.</span><span id="source-count">0 / 80,000</span></div></div>
+          <div class="field optional-field"><label for="source-urls">Source links <span>optional</span></label><textarea id="source-urls" rows="2" placeholder="https://… (one public source per line)"></textarea><p class="field-hint">Links are carried into the request, not fetched by this page. A links-only request needs online source checking; for supplied material only, add a document or paste its text.</p></div>
+          <div class="local-note"><span aria-hidden="true">◈</span><p><strong>Your material, under your control.</strong> No document or form content is uploaded or automatically saved by this prototype. Refreshing closes your unsaved work.</p></div>
+        </section>
+        <section data-panel="1" aria-label="Your audience" hidden>
+          <div class="field"><label for="brief-title">Give the briefing a working title <span>required</span></label><input id="brief-title" maxlength="180" placeholder="e.g. LifeWork: a different starting point for coaching" /></div>
+          <div class="field"><label for="audience">Who will be in the room? <span>required</span></label><textarea id="audience" rows="3" maxlength="3000" placeholder="Their roles, what brings them here, and what they already know…"></textarea></div>
+          <div class="field"><label for="outcome">What should they be able to do afterwards? <span>required</span></label><textarea id="outcome" rows="3" maxlength="3000" placeholder="Not just ‘understand the topic’. What could they decide, try or do differently?"></textarea></div>
+          <div class="field"><label for="resistance">What might get in the way? <span>optional</span></label><textarea id="resistance" rows="2" maxlength="2000" placeholder="Questions, doubts, competing priorities or an assumption to challenge…"></textarea></div>
+          <div class="editorial-aside"><span>THE NANCY PRINCIPLE</span><p>Start with the audience's journey.<br /><em>Not the document's headings.</em></p></div>
+        </section>
+        <section data-panel="2" aria-label="Delivery format" hidden>
+          <fieldset class="field"><legend>How long have you got?</legend><div class="duration-options"><label><input name="duration" type="radio" value="20" checked /><span><b>20</b> minutes</span></label><label><input name="duration" type="radio" value="30" /><span><b>30</b> minutes</span></label><label><input name="duration" type="radio" value="45" /><span><b>45</b> minutes</span></label><label><input name="duration" type="radio" value="60" /><span><b>60</b> minutes</span></label></div><p class="field-hint">Includes an exercise, questions and a deliberate close — not just speaking time.</p></fieldset>
+          <div class="field-row"><div class="field"><label for="setting">Delivery setting</label><select id="setting"><option>Live in a room</option><option>Live online</option><option>Hybrid</option></select></div><div class="field"><label for="brand">Presentation style</label><select id="brand"><option value="LifeWork editorial">LifeWork editorial</option><option value="Pennington Hennessy editorial">Pennington Hennessy editorial</option><option value="Supplied brand guidelines">Use supplied brand guidelines</option></select></div></div>
+          <fieldset class="field verification"><legend>How should sources be checked?</legend><label><input type="radio" name="verification" value="verify" checked /><span><b>Check against authoritative sources</b><small>Research where needed, distinguish evidence from interpretation, and cite originals.</small></span></label><label><input type="radio" name="verification" value="supplied" /><span><b>Use only the material I supply</b><small>Keep the package source-limited. Do not claim independent verification.</small></span></label></fieldset>
+          <div class="field"><label for="scope">Jurisdiction or scope <span>optional</span></label><input id="scope" maxlength="300" placeholder="e.g. England only · internal policy version 3 · not applicable" /><p class="field-hint">If the subject is legal or regulatory, the source must establish its scope. British spelling is not evidence of jurisdiction.</p></div>
+          <div class="field"><label for="constraints">Anything to keep, avoid or qualify? <span>optional</span></label><textarea id="constraints" maxlength="3000" rows="3" placeholder="Key wording, exclusions, brand instructions or claims that need particular care…"></textarea></div>
+        </section>
+        <section data-panel="3" aria-label="Review and handoff" hidden>
+          <div class="review-header"><span class="review-ready">Production request ready</span><button type="button" id="edit-details" class="text-button">Edit details ↗</button></div>
+          <dl class="review-summary" id="review-summary"></dl>
+          <details class="request-preview"><summary>Read the actual production request <span aria-hidden="true">+</span></summary><pre id="request-preview"></pre></details>
+          <div class="handoff-card"><span class="eyebrow">NEXT: RUN THE WORKFLOW IN MANUS</span><h2>One request.<br /><em>The whole package.</em></h2><p>Download the handoff ZIP, unzip it, then attach its contents to a new Manus task. Paste the request and run it there. The included instructions carry the Nancy → Garr approach into production.</p><button type="button" id="download-bundle" class="button primary light">Download handoff ZIP <span aria-hidden="true">↓</span></button><div class="secondary-actions"><button type="button" id="copy-request">Copy request</button><button type="button" id="download-request">Download request .md</button><a href="https://manus.im/app" target="_blank" rel="noopener noreferrer">Open Manus ↗</a></div></div>
+          <div class="connection-note"><span class="connection-dot"></span><div><strong>Automatic generation is not connected.</strong><p>No task has been started and no presentation has been generated by this page. The LifeWork website integration will need team access, a server-side Manus connection and usage controls. Results are produced and reviewed in Manus for now.</p></div></div>
+        </section>
+        <div id="error-box" role="alert" class="error-box" hidden></div>
+        <div class="form-footer"><button type="button" id="back" class="button back" hidden>← Back</button><span id="step-counter">Step 1 of 4</span><button type="submit" id="next" class="button primary">Next: your audience <span aria-hidden="true">→</span></button></div>
+      </form>
+    </div>
+    <aside class="package-panel" aria-label="Expected production package">
+      <span class="eyebrow">THE FINISHED PACKAGE</span><h2>More than<br /><em>a slide deck.</em></h2><p class="package-intro">Your request asks Manus to produce four things that work together.</p>
+      <ol class="deliverables"><li><span>01</span><div><b>The presentation</b><p>One audience-led deck. Clear ideas, purposeful visuals.</p></div></li><li><span>02</span><div><b>Speaker notes</b><p>Embedded on every slide. Written for a human voice.</p></div></li><li><span>03</span><div><b>A reference handout</b><p>Cited detail to keep. Editable Markdown and PDF.</p></div></li><li><span>04</span><div><b>A delivery run sheet</b><p>Timings, exercise, debrief and a no-projector fallback.</p></div></li></ol>
+      <div class="method-line"><span>THE APPROACH</span><p>Source → Nancy → Garr<br />→ Production → Review</p></div>
+      <p class="review-note">All outputs are drafts for human review before use. Preparation is not approval to publish or contact anyone.</p>
+    </aside>
+  </main>
+  <footer class="site-footer"><span>LifeWork · tools for thoughtful practice</span><span id="footer-status">No automatic saving · no background generation</span></footer>
+  <dialog id="help-dialog" aria-labelledby="help-title"><button type="button" class="dialog-close" data-close="help-dialog" aria-label="Close guide">×</button><span class="eyebrow">FROM MATERIAL TO MEANING</span><h2 id="help-title">How this <em>works.</em></h2><p>This prototype prepares a complete production request. It doesn't generate a presentation on this website.</p><ol><li><b>Add your source.</b> Paste text, choose documents or provide public links. Selected documents are packaged, not analysed.</li><li><b>Name the change.</b> Say who the audience is and what they should be able to do afterwards.</li><li><b>Set the occasion.</b> Choose duration, style and whether research is allowed.</li><li><b>Hand off to Manus.</b> Download and unzip the bundle. Attach the contents and paste the request into a new task.</li></ol><p>Manus should follow your source policy, shape the audience journey using Nancy, simplify it using Garr, then produce the actual deck, embedded notes, cited handout and run sheet. If a production tool is unavailable, the task must say so.</p><p class="dialog-footnote">The next integration belongs in the LifeWork website project. This unpublished page is a portable prototype, not a new public service.</p></dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Start <em>afresh?</em></h2><p>This removes the form content and selected files from this tab. Nothing has been automatically saved.</p><div class="dialog-actions"><button type="button" class="button back" data-close="reset-dialog">Keep working</button><button type="button" id="reset-confirm" class="button primary">Clear request</button></div></dialog>
+  <div class="toast" role="status" aria-live="polite" id="toast" hidden></div>
+</body>
+</html>

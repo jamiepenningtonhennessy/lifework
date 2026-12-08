@@ -1,0 +1,24 @@
+{
+  "prepared_at": "2026-12-08",
+  "compiler": "Simon / Manus, for Jamie Pennington",
+  "source_type": "AI-assisted original selective synthesis of seven user-supplied practitioner PDFs",
+  "source_owner_statement": "Jamie says he owns the supplied books and articles.",
+  "primary_text_status": "Bundled notes are not Joanna Wiebe's or Lance Jones's original text.",
+  "bibliography_and_locators": "../resources/skills/conversion-copywriting/references/source-index.md",
+  "compact_source_notes": "../resources/skills/conversion-copywriting/references/sources/",
+  "citation_convention": "1-indexed positions in supplied PDFs, including covers and front matter; not necessarily printed page numbers",
+  "source_count": 7,
+  "pdf_positions_read": 722,
+  "coverage": "Sequential extracted text reading reported for all supplied PDFs. Image-heavy pages and screenshots were checked selectively or understood from surrounding explanation, not exhaustively transcribed.",
+  "date_discipline": "Edition dates come from visible bibliographic details. Upload filenames, hashes and file metadata do not establish publication dates.",
+  "use_boundaries": [
+    "The archive contains original notes, not original publisher PDFs or scans.",
+    "Book ownership is not a blanket licence to redistribute publisher content.",
+    "Keep working references within the intended workspace; do not publish original book files.",
+    "Direct quotations require checking the relevant original and an exact locator.",
+    "Teaching paraphrases may be described as informed by the named sources; do not put synthetic wording in quotation marks.",
+    "Historical case lifts are reported practitioner examples, not forecasts of PH or LifeWork performance.",
+    "PH/LifeWork applications are original hypotheses, not author teaching or approved business claims.",
+    "The synthesis supplies no real LifeWork price, customer quotations, testimonials or outcome proof."
+  ]
+}

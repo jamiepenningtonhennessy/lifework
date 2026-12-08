@@ -1,0 +1,104 @@
+{
+  "contract_version": "1.0",
+  "prepared_at": "2026-12-08",
+  "status": "handoff_requirements_not_implemented_in_prototype",
+  "tool_users": "LifeWork core team",
+  "required_request_fields": [
+    "topic",
+    "audience",
+    "intended_change",
+    "delivery_setting",
+    "duration_seconds",
+    "slide_cap",
+    "brand",
+    "source_policy",
+    "sources",
+    "scope",
+    "outputs"
+  ],
+  "request_defaults": {
+    "language": "en-GB",
+    "delivery_setting": "live",
+    "duration_seconds": 1200,
+    "slide_cap": 12,
+    "brand": "LifeWork_existing_site",
+    "source_policy": "explicit_per_request",
+    "outputs": {
+      "native_slides_resource": true,
+      "embedded_speaker_notes": true,
+      "reference_handout_markdown": true,
+      "reference_handout_pdf": true,
+      "run_sheet_markdown": true,
+      "pptx_export": false,
+      "narration": false,
+      "video": false
+    }
+  },
+  "visual_direction": {
+    "words_first": true,
+    "decorative_photos": false,
+    "imagery_rule": "Include only when it advances the message or explains it better than words alone.",
+    "text_density": "concise_legible_one_primary_message",
+    "canonical_brand_source": "receiving_existing_lifeworkpath_website_and_approved_assets",
+    "prototype_fallback": {
+      "paper": "#F5F0E8",
+      "navy": "#1A2744",
+      "accent": "restrained_brass",
+      "heading_font": "Cormorant Garamond",
+      "body_font": "Inter",
+      "status": "fallback_only_replace_with_actual_site_components"
+    }
+  },
+  "copywriting_workshop_example": {
+    "status": "illustrative_request_not_an_approved_event",
+    "audience": null,
+    "audience_requirement": "Populate from actual workshop brief, not the tool-user audience.",
+    "duration_seconds": 1800,
+    "slide_cap": 12,
+    "delivery_setting": "live_online_screen_shared_if_requested",
+    "scope": {
+      "jurisdiction": "not_applicable",
+      "reason": "general_copywriting_teaching_not_legislative_update",
+      "claims_care": "Do not fabricate or mislead; research a specific advertising regime only if applicable to the brief."
+    },
+    "pptx_export": false,
+    "pptx_rule": "Export only on explicit request; native Slides resource otherwise.",
+    "exercise_inputs": {
+      "real_offer_brief": "required_for_non_hypothetical_answer",
+      "actual_page_or_draft": "required_for_non_hypothetical_answer",
+      "approved_price_band": null,
+      "permission_cleared_proof": [],
+      "fallback": "Label provisional exercise facts and answer; never invent missing commercial facts."
+    },
+    "illustrative_timing_seconds": [
+      { "section": "opening_and_reader_decision", "seconds": 180 },
+      { "section": "offer_difference_and_proof", "seconds": 360 },
+      { "section": "guided_page_rewrite", "seconds": 420 },
+      { "section": "debrief_and_editing", "seconds": 360 },
+      { "section": "questions", "seconds": 300 },
+      { "section": "final_action", "seconds": 180 }
+    ]
+  },
+  "acceptance_checks": [
+    "All required request fields populated or unresolved values explicitly identified.",
+    "Actual authored slide count at or below requested slide cap.",
+    "Native speaker notes on every slide, each fewer than 200 words.",
+    "Run-sheet timings, including exercise, thinking, discussion and questions, sum to requested duration_seconds.",
+    "No decorative photos; every retained image has a stated explanatory purpose.",
+    "Exercise has sufficient facts and a supported answer consistent across outputs.",
+    "Source locators identify bibliography and PDF position or original page/section, not filename or hash alone.",
+    "Synthesis, original author teaching, business observation and hypothetical example are separately attributed.",
+    "Every delivered file exists, is complete and has been checked; resource links are actual returned links.",
+    "Any unavailable deck, embedded notes or required output is reported as missing.",
+    "No public-site publication, external distribution or new commercial promise as part of transfer."
+  ],
+  "integration_acceptance": [
+    "Existing LifeWork website codebase confirmed before changes.",
+    "Existing routes, homepage, brand components and content preserved.",
+    "Four-step builder flow works in Preview and downloaded source/request ZIP is readable.",
+    "Supplied pure tests and existing-site build pass; desktop/mobile legibility checked.",
+    "Manual builder accurately labelled; no false claim of automatic generation or private team access.",
+    "Checkpoint saved and publication left to Jamie."
+  ],
+  "automation_status": "not_implemented_or_authorised_by_this_transfer"
+}
